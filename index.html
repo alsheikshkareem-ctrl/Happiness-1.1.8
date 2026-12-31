@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a17"><title>Happiness 1.1.8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><button class="hamb" id="menuBtn">☰</button><div class="brand">✦ Happiness <small>1.1.8</small></div><div class="topright"><span id="xpTop">0 XP</span><button id="langBtn">EN</button></div></header>
+<div class="layout">
+<aside id="sidebar" class="sidebar">
+  <div class="sidebrand">Happiness <small>رحلتك نحو الأفضل</small></div>
+  <button class="nav active" data-page="home">⌂ <span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+  <button class="nav" data-page="world">🌍 <span data-ar="عالمي ثلاثي الأبعاد" data-en="3D World">عالمي ثلاثي الأبعاد</span></button>
+  <button class="nav" data-page="tasks">☑ <span data-ar="المهام والعادات" data-en="Tasks & habits">المهام والعادات</span></button>
+  <button class="nav" data-page="stats">▥ <span data-ar="الإحصائيات" data-en="Statistics">الإحصائيات</span></button>
+  <button class="nav" data-page="challenges">⚑ <span data-ar="التحديات" data-en="Challenges">التحديات</span></button>
+  <button class="nav" data-page="reminders">♧ <span data-ar="التذكيرات" data-en="Reminders">التذكيرات</span></button>
+  <button class="nav" data-page="coach">✧ <span data-ar="المدرب" data-en="Coach">المدرب</span></button>
+  <button class="nav" data-page="profile">◉ <span data-ar="الملف الشخصي" data-en="Profile">الملف الشخصي</span></button>
+  <button class="nav" data-page="reports">▤ <span data-ar="التقارير" data-en="Reports">التقارير</span></button>
+  <button class="nav" data-page="settings">⚙ <span data-ar="الإعدادات والبيانات" data-en="Settings & data">الإعدادات والبيانات</span></button>
+</aside>
+<main class="main">
+<section id="page-home" class="page active">
+ <div class="hero"><div><span class="eyebrow">HAPPINESS • BUILD YOUR FUTURE</span><h1 id="welcome">كل يوم فرصة لتكون أفضل!</h1><p>ابدأ بخطوة صغيرة، واستمر حتى تصنع فرقاً كبيراً.</p></div><div class="heroMark">✦</div></div>
+ <div class="stats four"><div class="stat"><small>نقاطك</small><b id="homeXP">0 XP</b></div><div class="stat"><small>المستوى</small><b id="homeLevel">1</b></div><div class="stat"><small>إنجازات اليوم</small><b id="homeDone">0</b></div><div class="stat"><small>سلسلة الأيام</small><b id="homeStreak">0 🔥</b></div></div>
+ <div class="grid2"><article class="card"><div class="cardhead"><h2>مهام وعادات اليوم</h2><button class="primary" onclick="go('tasks')">عرض الكل</button></div><div id="homeList"></div></article><article class="card"><h2>تقدمك اليوم</h2><div class="progress"><div id="progressBar"></div></div><b id="progressText">0%</b><p class="muted">الاستمرارية أهم من الكمال.</p><div class="quick"><button onclick="go('world')">🌍 ابنِ عالمك</button><button onclick="go('stats')">📊 راقب تقدمك</button></div></article></div>
+</section>
+<section id="page-world" class="page">
+ <div class="worldhead"><div><span class="eyebrow">YOUR PERSONAL UNIVERSE</span><h1>عالمي ثلاثي الأبعاد</h1><p>اشترِ المجسمات بنقاط XP ثم اختر مكان وضعها بنفسك.</p></div><div class="balance" id="worldXP">0 XP</div></div>
+ <div class="worldtools"><button id="placeMode" class="primary">＋ وضع المجسم</button><button id="moveMode">↔ تحريك</button><button id="rotateMode">⟳ تدوير</button><button id="deleteMode">⌫ حذف المحدد</button><button id="saveWorld">حفظ العالم</button><button id="resetCam">إعادة الكاميرا</button><span id="worldHint">اسحب لتدوير الكاميرا، واستخدم عجلة الفأرة للتقريب.</span></div>
+ <div class="worldlayout"><div class="sceneWrap"><div id="scene"></div><div class="sceneBadge">3D • FREE BUILD</div><div id="sceneHelp">اختر مجسماً من المتجر ثم اضغط على الأرض لوضعه.</div></div>
+ <aside class="shop"><div class="shopTop"><h2>متجر المجسمات</h2><b id="shopBalance">0 XP</b></div><input id="shopSearch" placeholder="ابحث عن مجسم..."><div class="filters" id="filters"></div><div id="shopItems" class="shopItems"></div><div class="muted tiny">يمكنك شراء نسخ متعددة من المجسم نفسه. كل قطعة تُخصم مرة واحدة عند الشراء.</div></aside></div>
+ <div class="card selectedbar"><b id="selectedName">لا يوجد مجسم محدد</b><span id="selectedInfo">حدد مجسماً من العالم للتعديل عليه.</span><button onclick="duplicateSelected()">نسخ المحدد</button><button onclick="deleteSelected()">حذف المحدد</button></div>
+</section>
+<section id="page-tasks" class="page"><div class="pagehead"><div><span class="eyebrow">DAILY SYSTEM</span><h1>المهام والعادات</h1><p>كل مهمة أو عادة تظهر في صف واحد.</p></div><button class="primary" onclick="openItem()">＋ إضافة عنصر</button></div><div class="card"><div class="taskfilters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="habit">العادات</button><button class="filter" data-filter="task">المهام</button><button class="filter" data-filter="done">المكتمل</button></div><div id="taskList" class="taskList"></div><div id="emptyTasks" class="empty">لا توجد عناصر بعد. أضف أول مهمة أو عادة.</div></div></section>
+<section id="page-stats" class="page"><div class="pagehead"><div><span class="eyebrow">YOUR PROGRESS</span><h1>الإحصائيات</h1></div></div><div class="stats four"><div class="stat"><small>إجمالي XP</small><b id="sXP">0</b></div><div class="stat"><small>العناصر المكتملة</small><b id="sDone">0</b></div><div class="stat"><small>العناصر النشطة</small><b id="sTotal">0</b></div><div class="stat"><small>معدل الإنجاز</small><b id="sRate">0%</b></div></div><div class="card"><h2>ملخص الأداء</h2><div id="statsSummary"></div><div class="progress"><div id="statsBar"></div></div></div></section>
+<section id="page-challenges" class="page"><div class="pagehead"><div><span class="eyebrow">LEVEL UP</span><h1>التحديات</h1></div></div><div class="grid2" id="challengeCards"></div></section>
+<section id="page-reminders" class="page"><div class="pagehead"><div><span class="eyebrow">STAY CONSISTENT</span><h1>التذكيرات</h1></div></div><div class="card"><p>فعّل إشعارات المتصفح لتذكيرك بوقت تختاره. يجب أن تسمح بالإشعارات من المتصفح.</p><div class="row"><label>وقت التذكير اليومي</label><input type="time" id="reminderTime" value="20:00"><button class="primary" onclick="saveReminder()">حفظ التذكير</button><button onclick="enableNotifications()">تفعيل الإشعارات</button></div><p id="notifyStatus" class="muted"></p></div></section>
+<section id="page-coach" class="page"><div class="pagehead"><div><span class="eyebrow">PERSONAL GUIDE</span><h1>المدرب</h1></div></div><div class="card"><p>مدرب إرشادي محلي يقدم اقتراحات بناءً على تقدمك. لا يتصل بخدمة ذكاء اصطناعي خارجية.</p><div id="coachAdvice" class="advice"></div><button class="primary" onclick="coach()">حلّل تقدمي</button></div></section>
+<section id="page-profile" class="page"><div class="pagehead"><div><span class="eyebrow">YOUR IDENTITY</span><h1>الملف الشخصي</h1></div></div><div class="card form"><label>اسم العرض</label><input id="profileName" maxlength="30" placeholder="اسمك"><label>هدفي الرئيسي</label><textarea id="profileGoal" rows="3" placeholder="اكتب هدفك..."></textarea><button class="primary" onclick="saveProfile()">حفظ الملف</button></div></section>
+<section id="page-reports" class="page"><div class="pagehead"><div><span class="eyebrow">MONTHLY REVIEW</span><h1>التقارير</h1></div></div><div class="card" id="reportContent"></div></section>
+<section id="page-settings" class="page"><div class="pagehead"><div><span class="eyebrow">CONTROL CENTER</span><h1>الإعدادات والبيانات</h1></div></div><div class="card settings"><h2>إعدادات العرض</h2><button onclick="toggleTheme()">تبديل الوضع الفاتح / الداكن</button><button onclick="toggleLang()">تغيير اللغة العربية / English</button><hr><h2>بياناتك</h2><p class="muted">يتم حفظ البيانات محلياً في هذا المتصفح. لا توجد مزامنة سحابية تلقائية.</p><button onclick="exportData()">تصدير نسخة احتياطية</button><label class="upload">استيراد نسخة احتياطية<input type="file" id="importFile" accept="application/json"></label><button class="danger" onclick="clearData()">حذف جميع البيانات</button></div></section>
+</main></div>
+<div id="modal" class="modal"><div class="modalbox"><button class="x" onclick="closeModal()">×</button><h2 id="modalTitle">إضافة عنصر</h2><label>الاسم</label><input id="itemName" maxlength="60" placeholder="اسم المهمة أو العادة"><label>النوع</label><select id="itemType"><option value="habit">عادة</option><option value="task">مهمة</option></select><label>الهدف الأسبوعي (للعادة)</label><select id="itemGoal"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select><div class="row"><button class="primary" onclick="saveItem()">حفظ</button><button onclick="closeModal()">إلغاء</button></div></div></div>
+<div id="toast" class="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>
